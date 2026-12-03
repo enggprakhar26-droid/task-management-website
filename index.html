@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech Task Manager</title>
+    <!-- External CSS file for layout, colors, and Light/Dark mode -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Semantic <header>: displays the app title and Light/Dark theme toggle -->
+    <header class="app-header">
+        <div class="header-content">
+            <div>
+                <h1>B.Tech Task Manager</h1>
+                <p class="subtitle">Organize assignments, labs, exams, and coding practice</p>
+            </div>
+            <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle Light and Dark Mode">
+                Dark Mode
+            </button>
+        </div>
+    </header>
+
+    <!-- Semantic <main>: holds the core sections of the task manager -->
+    <main class="container">
+        <!-- Section 1: Summary statistics cards updated dynamically by JavaScript -->
+        <section class="stats-grid" aria-label="Task Statistics">
+            <article class="stat-card">
+                <span class="stat-label">Total Tasks</span>
+                <strong id="totalCount" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Pending</span>
+                <strong id="pendingCount" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Completed</span>
+                <strong id="completedCount" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card stat-overdue">
+                <span class="stat-label">Overdue</span>
+                <strong id="overdueCount" class="stat-value">0</strong>
+            </article>
+        </section>
+
+        <!-- Section 2: Form to create a new task with category, priority, and due date -->
+        <section class="card form-section" aria-label="Add New Task">
+            <h2>Add New Task</h2>
+            <form id="taskForm" class="task-form">
+                <div class="form-group title-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" placeholder="e.g., Complete OS Lab 4" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="Assignments">Assignments</option>
+                        <option value="Lab Work">Lab Work</option>
+                        <option value="Exams">Exams</option>
+                        <option value="Coding Practice">Coding Practice</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDueDate">Due Date</label>
+                    <input type="date" id="taskDueDate">
+                </div>
+
+                <div class="form-action">
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 3: Search bar, category dropdown, status filters, and Clear Completed -->
+        <section class="card controls-section" aria-label="Search and Filters">
+            <div class="search-row">
+                <input type="search" id="searchInput" placeholder="Search tasks by title..." aria-label="Search tasks by title">
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="All">All Categories</option>
+                    <option value="Assignments">Assignments</option>
+                    <option value="Lab Work">Lab Work</option>
+                    <option value="Exams">Exams</option>
+                    <option value="Coding Practice">Coding Practice</option>
+                    <option value="Personal">Personal</option>
+                </select>
+            </div>
+
+            <div class="filter-row">
+                <div class="status-filters" role="group" aria-label="Filter by status">
+                    <button type="button" class="filter-btn active" data-status="all">All</button>
+                    <button type="button" class="filter-btn" data-status="pending">Pending</button>
+                    <button type="button" class="filter-btn" data-status="completed">Completed</button>
+                </div>
+                <button type="button" id="clearCompletedBtn" class="btn btn-outline-danger">
+                    Clear Completed
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 4: Task list populated by JavaScript and empty-state message -->
+        <section class="card list-section" aria-label="Task List">
+            <ul id="taskList" class="task-list"></ul>
+            <p id="emptyState" class="empty-state">No tasks found. Add a task above to get started!</p>
+        </section>
+    </main>
+
+    <!-- Semantic <footer>: short note about browser storage -->
+    <footer class="app-footer">
+        <p>Tasks and theme preferences are saved automatically in your browser.</p>
+    </footer>
+
+    <!-- External JavaScript loaded at the bottom so HTML elements exist first -->
+    <script src="script.js"></script>
+</body>
+</html>

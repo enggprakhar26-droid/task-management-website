@@ -1,0 +1,493 @@
+/* 1. CSS Variables: define colors once so Light/Dark mode can switch easily */
+:root {
+    --bg-page: #f3f6fb;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #cbd5e1;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+    /* Badge colors for categories and priorities */
+    --cat-bg: #e0e7ff;
+    --cat-text: #3730a3;
+    --high-bg: #fee2e2;
+    --high-text: #b91c1c;
+    --medium-bg: #fef3c7;
+    --medium-text: #b45309;
+    --low-bg: #dcfce7;
+    --low-text: #15803d;
+}
+
+/* Override variables when data-theme="dark" is set on <html> */
+[data-theme="dark"] {
+    --bg-page: #0f172a;
+    --bg-card: #1e293b;
+    --bg-subtle: #263348;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+    --cat-bg: #312e81;
+    --cat-text: #c7d2fe;
+    --high-bg: #7f1d1d;
+    --high-text: #fecaca;
+    --medium-bg: #78350f;
+    --medium-text: #fde68a;
+    --low-bg: #14532d;
+    --low-text: #bbf7d0;
+}
+
+/* 2. Global reset and page layout using Flexbox */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Header bar and theme toggle button */
+.app-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.theme-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+}
+
+/* 4. Main container and shared card styling */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+.card,
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.card {
+    padding: 20px;
+}
+
+/* 5. Stats cards arranged in a 4-column CSS Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.stat-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    color: var(--accent);
+}
+
+.stat-overdue .stat-value {
+    color: var(--danger);
+}
+
+/* 6. Add Task form using CSS Grid */
+.form-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+}
+
+.task-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Makes the browser date-picker icon visible in Dark Mode */
+[data-theme="dark"] input[type="date"] {
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* 7. Reusable button classes */
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-outline-danger {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+/* 8. Search bar and status/category filter controls */
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.search-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.status-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+/* 9. Task list items, completed strikethrough, and overdue border */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.task-item.overdue-item {
+    border-left: 4px solid var(--danger);
+}
+
+.task-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    cursor: pointer;
+    accent-color: var(--accent);
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 1rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.task-item.completed {
+    opacity: 0.78;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* 10. Badges for Category, Priority, Due Date, and Overdue */
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-category {
+    background-color: var(--cat-bg);
+    color: var(--cat-text);
+}
+
+.badge-high {
+    background-color: var(--high-bg);
+    color: var(--high-text);
+}
+
+.badge-medium {
+    background-color: var(--medium-bg);
+    color: var(--medium-text);
+}
+
+.badge-low {
+    background-color: var(--low-bg);
+    color: var(--low-text);
+}
+
+.badge-overdue {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+.due-date-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* 11. Inline edit form shown inside a task item when editing */
+.edit-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px 10px;
+    display: none;
+}
+
+.empty-state.visible {
+    display: block;
+}
+
+.app-footer {
+    text-align: center;
+    padding: 16px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* 12. Responsive breakpoints for tablets (<=768px) and phones (<=520px) */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-form,
+    .edit-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .title-group,
+    .form-action,
+    .edit-title-input,
+    .edit-actions {
+        grid-column: 1 / -1;
+    }
+
+    .search-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-form,
+    .edit-form {
+        grid-template-columns: 1fr;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
